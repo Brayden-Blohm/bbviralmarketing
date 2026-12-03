@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Request Your Ad · BB Viral Marketing</title>
+<meta name="description" content="Tell us what you want and get a scroll-stopping ad or reel for your business, usually in 30–60 minutes.">
+<meta property="og:title" content="Request your ad · BB Viral Marketing">
+<meta property="og:description" content="Describe your ad, upload your photos, and get it back in about 30–60 minutes.">
+<meta name="theme-color" content="#15131F">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2716%27 fill=%27%23FFD02F%27/%3E%3Ctext x=%2732%27 y=%2742%27 font-family=%27Arial Black,Arial%27 font-weight=%27900%27 font-size=%2728%27 text-anchor=%27middle%27 fill=%27%2315131F%27%3EBB%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik+Mono+One&family=Inter:wght@400;500;600;700;800;900&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="pages.css">
+</head>
+<body>
+<div class="wrap">
+ <nav>
+  <a class="logo" href="./"><span class="bb">BB</span><span class="nm">VIRAL MARKETING<small>by Brayden Blohm</small></span></a>
+  <a class="back" href="./">← Home</a>
+ </nav>
+
+ <span class="kicker">tell us what you want</span>
+ <h1>REQUEST YOUR <mark>AD</mark></h1>
+ <p class="lede">Describe the ad or reel you want, add your photos, and pay. We build it around <b>your</b> products and prices and send it straight to your email.</p>
+
+ <div class="promise"><span class="dot" aria-hidden="true"></span>
+  <p id="promise"><b>Our team is online 8am–10pm ET.</b> Most ads are ready in about <b>30–60 minutes</b>. Requests after 10pm are ready the next morning.</p>
+ </div>
+
+ <!-- Requests are emailed to bbviralmarketing@gmail.com through FormSubmit; the order agent builds each one after its payment arrives. -->
+ <form id="req" action="https://formsubmit.co/bbviralmarketing@gmail.com" method="POST" enctype="multipart/form-data" novalidate>
+  <input type="hidden" name="_subject" id="f-subject" value="BB Viral request">
+  <input type="hidden" name="_template" value="table">
+  <input type="hidden" name="_next" id="f-next" value="">
+  <input type="hidden" name="_autoresponse" value="Thanks for your request! We got it. If you haven't paid yet, finish payment on the next page and we'll start building your ad. Most ads are ready in about 30-60 minutes (8am-10pm ET). Questions? Just reply to this email. - BB Viral Marketing">
+  <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+  <input type="hidden" name="Order ID" id="f-id" value="">
+
+  <fieldset>
+   <legend><span class="step">1</span>What do you want?</legend>
+   <div class="cards">
+    <label class="card"><input type="radio" name="Format" value="Image ad" data-f="img" checked><span class="in"><span class="t">Image ad</span><span class="p">$40</span><span class="d">A designed post for your feed and stories.</span></span></label>
+    <label class="card"><input type="radio" name="Format" value="Reel (video)" data-f="reel"><span class="in"><span class="t">Reel</span><span class="p">$60</span><span class="d">A 1–15 second video that moves.</span></span></label>
+    <label class="card"><input type="radio" name="Format" value="Website" data-f="site"><span class="in"><span class="t">Website</span><span class="p">$250<small>+</small></span><span class="d">Refresh your site or get a brand-new one.</span></span></label>
+   </div>
+  </fieldset>
+
+  <fieldset>
+   <legend><span class="step">2</span>Pick a package</legend>
+   <div class="cards">
+    <label class="card"><input type="radio" name="Package" value="" data-k="one" checked><span class="in"><span class="t" data-t="one"></span><span class="p" data-p="one"></span><span class="d" data-d="one"></span></span></label>
+    <label class="card"><input type="radio" name="Package" value="" data-k="three"><span class="in"><span class="t" data-t="three"></span><span class="p" data-p="three"></span><span class="d" data-d="three"></span></span></label>
+    <label class="card" id="card-monthly"><input type="radio" name="Package" value="" data-k="monthly"><span class="in"><span class="t" data-t="monthly"></span><span class="p" data-p="monthly"></span><span class="d" data-d="monthly"></span></span></label>
+   </div>
+  </fieldset>
+
+  <div id="reelbox" hidden>
+  <fieldset>
+   <legend><span class="step">R</span>How long?</legend>
+   <div class="len"><input type="range" id="f-len" name="Reel length (seconds)" min="1" max="15" step="1" value="10" aria-label="Reel length in seconds"><output id="lenout">10 sec</output></div>
+   <p class="hint">Most reels do best at 7–12 seconds.</p>
+  </fieldset>
+
+  <fieldset style="margin-top:26px">
+   <legend><span class="step">R</span>Pick a reel style</legend>
+   <div class="cards">
+    <label class="card"><input type="radio" name="Reel style" value="3D phone"><span class="in"><span class="t">3D phone</span><span class="d">Your posts fly out of a 3D phone and through a tunnel, like our website.</span></span></label>
+    <label class="card"><input type="radio" name="Reel style" value="Product spotlight"><span class="in"><span class="t">Product spotlight</span><span class="d">Your products fly in one by one, each with its name and price.</span></span></label>
+    <label class="card"><input type="radio" name="Reel style" value="Bold text"><span class="in"><span class="t">Bold text</span><span class="d">Big words slam onto the screen. Great for sales and big news.</span></span></label>
+    <label class="card"><input type="radio" name="Reel style" value="Photo slideshow"><span class="in"><span class="t">Photo slideshow</span><span class="d">Your photos with smooth zooms and captions.</span></span></label>
+    <label class="card"><input type="radio" name="Reel style" value="My own idea"><span class="in"><span class="t">My own idea</span><span class="d">Describe exactly what you want below.</span></span></label>
+   </div>
+  </fieldset>
+
+  <fieldset style="margin-top:26px">
+   <legend><span class="step">R</span>What happens in your reel?</legend>
+   <p class="hint" style="margin:0 0 14px">Walk us through it, start to finish. You're the director.</p>
+   <label class="l" for="f-s1">Opening <small>first 1–2 seconds, the hook</small></label>
+   <input id="f-s1" type="text" name="Reel opening" placeholder="Big text: &quot;WAIT FOR IT&quot; then our cinnamon rolls drop in">
+   <label class="l" for="f-s2" style="margin-top:14px">Middle <small>optional</small></label>
+   <input id="f-s2" type="text" name="Reel middle" placeholder="Show all 3 flavors with prices, 2 for $8 sticker pops up">
+   <label class="l" for="f-s3" style="margin-top:14px">Ending <small>optional</small></label>
+   <input id="f-s3" type="text" name="Reel ending" placeholder="Our name, address and hours">
+   <div class="two" style="margin-top:14px">
+    <div><label class="l" for="f-vibe">Vibe</label>
+     <select id="f-vibe" name="Reel vibe"><option>Hype and fast</option><option>Fun and bright</option><option>Clean and classy</option><option>Cozy and warm</option><option>Funny</option></select></div>
+   </div>
+  </fieldset>
+  </div>
+
+  <div id="sitebox" hidden>
+  <fieldset>
+   <legend><span class="step">W</span>About your website</legend>
+   <div class="two">
+    <div><label class="l" for="f-cur">Current website <small>if you have one</small></label><input id="f-cur" type="text" name="Current website" placeholder="yourbusiness.com"></div>
+    <div><label class="l" for="f-dom">Do you own a domain name?</label><select id="f-dom" name="Domain"><option>Yes, I have one</option><option>No, help me get one</option><option>Not sure</option></select></div>
+   </div>
+   <span class="l" style="margin-top:18px">Pages you want <small>pick any</small></span>
+   <div class="chips" id="pages">
+    <label class="chip"><input type="checkbox" value="Home" checked><span>Home</span></label>
+    <label class="chip"><input type="checkbox" value="Menu / Products"><span>Menu / Products</span></label>
+    <label class="chip"><input type="checkbox" value="About"><span>About</span></label>
+    <label class="chip"><input type="checkbox" value="Contact"><span>Contact</span></label>
+    <label class="chip"><input type="checkbox" value="Book / Order online"><span>Book / Order online</span></label>
+    <label class="chip"><input type="checkbox" value="Photo gallery"><span>Photo gallery</span></label>
+    <label class="chip"><input type="checkbox" value="Reviews"><span>Reviews</span></label>
+   </div>
+   <input type="hidden" name="Pages wanted" id="f-pages" value="">
+  </fieldset>
+
+  <fieldset style="margin-top:26px">
+   <legend><span class="step">W</span>Pick a look</legend>
+   <div class="cards">
+    <label class="card"><input type="radio" name="Website look" value="3D scroll (like ours)"><span class="in"><span class="t">3D scroll</span><span class="d">Things move and fly in as you scroll, like our website.</span></span></label>
+    <label class="card"><input type="radio" name="Website look" value="Simple and clean"><span class="in"><span class="t">Simple &amp; clean</span><span class="d">Lots of white space, easy to read, no clutter.</span></span></label>
+    <label class="card"><input type="radio" name="Website look" value="Modern and bold"><span class="in"><span class="t">Modern &amp; bold</span><span class="d">Big photos, big text, strong colors.</span></span></label>
+    <label class="card"><input type="radio" name="Website look" value="Fun and colorful"><span class="in"><span class="t">Fun &amp; colorful</span><span class="d">Bright, playful and full of personality.</span></span></label>
+    <label class="card"><input type="radio" name="Website look" value="Classy and elegant"><span class="in"><span class="t">Classy &amp; elegant</span><span class="d">Dark or soft tones, fancy fonts, high-end feel.</span></span></label>
+    <label class="card"><input type="radio" name="Website look" value="My own idea"><span class="in"><span class="t">My own idea</span><span class="d">Tell us exactly what you picture below.</span></span></label>
+   </div>
+  </fieldset>
+
+  <fieldset style="margin-top:26px">
+   <legend><span class="step">W</span>Make it yours</legend>
+   <label class="l" for="f-colors">Colors <small>your brand colors, or what you like</small></label>
+   <input id="f-colors" type="text" name="Website colors" placeholder="Navy and gold, or match our logo">
+   <label class="l" for="f-imgs" style="margin-top:14px">Images to use <small>optional</small></label>
+   <input id="f-imgs" type="text" name="Images to use" placeholder="The photos I upload below, or our Instagram">
+   <label class="l" for="f-must" style="margin-top:14px">Things to add or do <small>optional</small></label>
+   <textarea id="f-must" name="Things to add" style="min-height:100px" placeholder="A button to call us, our hours, a map, a booking form, a menu with prices, customer reviews..."></textarea>
+   <div id="fixbox" style="margin-top:14px"><label class="l" for="f-fix">What should we change on your current site?</label>
+   <textarea id="f-fix" name="Changes to current site" style="min-height:100px" placeholder="It looks old, it's hard to use on phones, the menu is out of date..."></textarea></div>
+   <label class="l" for="f-likes" style="margin-top:14px">Websites you like <small>optional</small></label>
+   <input id="f-likes" type="text" name="Websites they like" placeholder="Links to sites you like the look of">
+  </fieldset>
+  </div>
+
+  <fieldset>
+   <legend><span class="step">3</span>About you</legend>
+   <div class="two">
+    <div><label class="l" for="f-name">Your name</label><input id="f-name" type="text" name="Name" autocomplete="name" required></div>
+    <div><label class="l" for="f-email">Email <small id="emailhint">your ad is sent here</small></label><input id="f-email" type="email" name="email" autocomplete="email" required></div>
+    <div><label class="l" for="f-biz">Business name</label><input id="f-biz" type="text" name="Business" autocomplete="organization" required></div>
+    <div><label class="l" for="f-link">Website or Instagram <small>optional</small></label><input id="f-link" type="text" name="Website or Instagram" placeholder="@yourbusiness"></div>
+   </div>
+  </fieldset>
+
+  <fieldset>
+   <legend><span class="step">4</span><span id="l4">Describe your ad</span></legend>
+   <label class="l" for="f-prompt" id="l4sub" style="font-weight:500;color:var(--muted);font-size:14px">What are you selling, what's the deal, and what should it say? The more detail, the better.</label>
+   <textarea id="f-prompt" name="Request" required placeholder="Example: Weekend sale on our cinnamon rolls, 2 for $8 Saturday and Sunday only. Fun and bright, show the rolls up close, mention we're on Main St in Bay City."></textarea>
+   <div class="two" style="margin-top:14px">
+    <div id="stylebox"><label class="l" for="f-style">Colors or style <small>optional</small></label><input id="f-style" type="text" name="Style" placeholder="Our colors are red and cream"></div>
+    <div id="wherebox"><label class="l" for="f-where">Where will you post it?</label>
+     <select id="f-where" name="Where">
+      <option>Facebook + Instagram feed</option><option>Instagram / Facebook story</option><option>Reels / TikTok</option><option>Not sure, all of them</option>
+     </select></div>
+   </div>
+  </fieldset>
+
+  <fieldset>
+   <legend><span class="step">5</span>Your photos &amp; logo <small>optional, up to 5</small></legend>
+   <label class="drop" id="drop">
+    <input id="f-files" type="file" name="attachment" accept="image/png,image/jpeg,image/webp,image/heic" multiple>
+    <b>Tap to add photos</b><br><span class="hint">Real photos of your products work best. Under 10 MB total.</span>
+   </label>
+   <div class="files" id="thumbs"></div>
+  </fieldset>
+
+  <label class="agree"><input type="checkbox" id="f-agree" name="Agreed to refund policy" value="Yes" required>
+   <span>I agree to the <a href="refunds.html" target="_blank" rel="noopener">refund policy</a>: <span id="agreetxt">refunds within 3 days of delivery if the ad hasn't been posted, and I get one free redo first.</span></span></label>
+
+  <p class="err" id="err" role="alert"></p>
+  <button class="btn y wide" id="go" type="submit">Continue to payment <span class="ar">→</span></button>
+ </form>
+
+ <h2>QUESTIONS</h2>
+ <details><summary>How fast will I get my ad?</summary><p>Most ads are ready in about 30–60 minutes between 8am and 10pm ET. Requests after 10pm are ready the next morning. It's sent to the email you enter above.</p></details>
+ <details><summary>What size is it?</summary><p>Image ads come as a 1080×1350 feed post plus a 1080×1920 story version. Reels are 1080×1920 videos, 1–15 seconds, ready for Instagram, Facebook and TikTok. Add a trending song when you post for extra reach.</p></details>
+ <details><summary>Do you build websites?</summary><p>Yes. Pick Website at the top of the form. $250 refreshes the site you already have, and $450 gets you a brand-new one. Describe what you want, pay, and your website's first look is usually in your inbox within 24 hours. You get one free round of changes, then we help you put it live.</p></details>
+ <details><summary>Can I ask for changes?</summary><p>Yes. Just reply to the email with your ad and tell us what to change. Your first redo is free.</p></details>
+ <details><summary>Do you use AI?</summary><p>We use the latest design and AI tools to work fast, and every ad is checked by a real person before it's sent to you.</p></details>
+ <details><summary>What if I don't like it?</summary><p>Tell us and we'll redo it for free. If you still don't want it, you can get a refund within 3 days of delivery as long as the ad hasn't been posted. <a href="refunds.html">Full refund policy</a>.</p></details>
+
+ <footer><span>© 2026 BB Viral Marketing</span><span><a href="refunds.html">Refund policy</a> · <a href="mailto:bbviralmarketing@gmail.com">bbviralmarketing@gmail.com</a></span></footer>
+</div>
+
+<script>
+(function(){
+const $=id=>document.getElementById(id), form=$('req'), files=$('f-files'), thumbs=$('thumbs'), err=$('err');
+// order id the agent uses to match the request with its payment
+// prices by format; reels count as 2 of the 8 monthly spots
+const PRICES={img:{one:['One ad','$40','One ad, ready to post.','One ad ($40)'],three:['Three ads','$100','Three ads to rotate through the week.','Three ads ($100)'],monthly:['Monthly plan','$250<small> /mo</small>','Up to 8 ads every month.','Monthly plan ($250/mo)']},
+             site:{one:['Website refresh','$250','Give your current site a fresh, modern look.','Website refresh ($250)'],three:['New website','$450','A brand-new site built from scratch.','New website ($450)']},
+             reel:{one:['One reel','$60','One reel, ready to post.','One reel ($60)'],three:['Three reels','$150','Three reels to rotate through the week.','Three reels ($150)'],monthly:['Monthly plan','$250<small> /mo</small>','Up to 8 ads a month. Each reel counts as 2.','Monthly plan ($250/mo), reels']}};
+const sitebox=$('sitebox'),reelbox=$('reelbox'),len=$('f-len'),lenout=$('lenout');
+function fmt(){return form.querySelector('input[name=Format]:checked').dataset.f}
+function syncFormat(){const f=fmt(),P=PRICES[f];
+  form.querySelectorAll('input[name=Package]').forEach(r=>{const k=r.dataset.k,v=P[k];if(!v)return;r.value=v[3];
+    form.querySelector('[data-t='+k+']').textContent=v[0];form.querySelector('[data-p='+k+']').innerHTML=v[1];form.querySelector('[data-d='+k+']').textContent=v[2]});
+  const on=f==='reel',site=f==='site';reelbox.hidden=!on;reelbox.querySelectorAll('input,select').forEach(el=>el.disabled=!on);
+  sitebox.hidden=!site;sitebox.querySelectorAll('input,select').forEach(el=>el.disabled=!site);
+  const mon=$('card-monthly');mon.hidden=site;mon.querySelector('input').disabled=site;
+  if(site&&mon.querySelector('input').checked)form.querySelector('input[data-k=one]').checked=true;
+  $('wherebox').hidden=site;$('f-where').disabled=site;$('stylebox').hidden=site;$('f-style').disabled=site;syncFix();
+  $('emailhint').textContent=site?'your website is sent here':'your ad is sent here';
+  $('l4').textContent=site?'Describe your website':'Describe your ad';
+  $('l4sub').textContent=site?'Describe the website you want. What does your business do, who are your customers, and what should people do on your site (call, order, book, visit)? The more detail, the better.':'What are you selling, what\'s the deal, and what should it say? The more detail, the better.';
+  $('agreetxt').textContent=site?'refunds within 3 days of delivery if the site hasn\'t gone live, and I get one free round of changes first.':'refunds within 3 days of delivery if the ad hasn\'t been posted, and I get one free redo first.';
+  $('promise').innerHTML=site?'<b>Our team is online 8am–10pm ET.</b> Your website's first look is usually in your inbox <b>within 24 hours</b>.':'<b>Our team is online 8am–10pm ET.</b> Most ads are ready in about <b>30–60 minutes</b>. Requests after 10pm are ready the next morning.';
+  if(site){$('f-prompt').placeholder='Example: We\'re a family bakery on Main St in Bay City. We want a clean, warm site with our menu, hours, and a button to order cakes ahead.';return}
+  $('f-prompt').placeholder=on?'Example: Our cinnamon rolls, 2 for $8 this weekend. Show the frosting up close. Make it feel warm and cozy.':'Example: Weekend sale on our cinnamon rolls, 2 for $8 Saturday and Sunday only. Fun and bright, show the rolls up close, mention we\'re on Main St in Bay City.'}
+function syncFix(){const show=fmt()==='site'&&form.querySelector('input[name=Package]:checked').dataset.k==='one';$('fixbox').hidden=!show;$('f-fix').disabled=!show}
+form.querySelectorAll('input[name=Package]').forEach(r=>r.addEventListener('change',syncFix));
+form.querySelectorAll('input[name=Format]').forEach(r=>r.addEventListener('change',syncFormat));
+len.addEventListener('input',()=>{lenout.textContent=len.value+' sec'});
+syncFormat();
+
+const id='BBV-'+Date.now().toString(36).toUpperCase().slice(-5)+Math.random().toString(36).slice(2,5).toUpperCase();
+$('f-id').value=id;
+
+// preview chosen photos and keep it to 5
+files.addEventListener('change',()=>{
+  thumbs.innerHTML='';err.textContent='';
+  const list=[...files.files];
+  if(list.length>5){err.textContent='Please pick up to 5 photos.';files.value='';return}
+  const total=list.reduce((s,f)=>s+f.size,0);
+  if(total>10*1024*1024){err.textContent='Those photos are over 10 MB. Try fewer or smaller ones.';files.value='';return}
+  list.forEach(f=>{if(!f.type.startsWith('image/')||f.type==='image/heic')return;const i=new Image();i.alt='';i.src=URL.createObjectURL(f);thumbs.appendChild(i)});
+  $('drop').classList.toggle('on',list.length>0);
+});
+
+form.addEventListener('submit',e=>{
+  err.textContent='';
+  const need=[['f-name','your name'],['f-email','your email'],['f-biz','your business name'],['f-prompt','what you want in your ad']];
+  for(const [k,label] of need){const el=$(k);if(!el.value.trim()){e.preventDefault();err.textContent='Please add '+label+'.';el.focus();return}}
+  if(!/^\S+@\S+\.\S+$/.test($('f-email').value.trim())){e.preventDefault();err.textContent='Please check your email address.';$('f-email').focus();return}
+  if(fmt()==='reel'){
+    if(!form.querySelector('input[name="Reel style"]:checked')){e.preventDefault();err.textContent='Please pick a reel style.';return}
+    if(!$('f-s1').value.trim()){e.preventDefault();err.textContent='Please describe how your reel opens.';$('f-s1').focus();return}
+  }
+  if(fmt()==='site'&&!form.querySelector('input[name="Website look"]:checked')){e.preventDefault();err.textContent='Please pick a look for your website.';return}
+  if(fmt()==='site')$('f-pages').value=[...document.querySelectorAll('#pages input:checked')].map(c=>c.value).join(', ')||'Not sure';
+  if(!$('f-agree').checked){e.preventDefault();err.textContent='Please agree to the refund policy.';return}
+  const k=form.querySelector('input[name=Package]:checked').dataset.k;
+  const pkg=fmt()==='site'?(k==='three'?'site_new':'site_refresh'):(fmt()==='reel'?'reel_':'')+k;
+  const biz=$('f-biz').value.trim();
+  $('f-subject').value='BB Viral request: '+biz+' ['+id+']';
+  const next=new URL('thanks.html',location.href);
+  next.search=new URLSearchParams({id,pkg}).toString();
+  // email stays out of the URL; the thanks page reads it from this tab's storage to prefill checkout
+  try{sessionStorage.setItem('bbv-email',$('f-email').value.trim())}catch(_){}
+  $('f-next').value=next.href;
+  $('go').disabled=true;$('go').firstChild.textContent='Sending… ';
+});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BB Viral Marketing</title>
+<meta name="description" content="Scroll-stopping ads and websites for small businesses. Ads from $40, websites from $250.">
+<meta property="og:title" content="BB Viral Marketing">
+<meta property="og:description" content="Ads that stop the scroll. Ads from $40, websites from $250.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2716%27 fill=%27%23FFD02F%27/%3E%3Ctext x=%2732%27 y=%2742%27 font-family=%27Arial Black,Arial%27 font-weight=%27900%27 font-size=%2728%27 text-anchor=%27middle%27 fill=%27%2315131F%27%3EBB%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik+Mono+One&family=Inter:wght@400;500;600;700;800;900&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<style>
+/* Layout: a pinned full-screen 3D scene; scrolling flies the camera into the phone and through a tunnel of ads, then lands on a yellow section. Single dark look in the BB brand. */
+:root{
+  --yellow:#FFD02F; --ink:#15131F; --ink2:#221F2E; --coral:#FF4B2B; --green:#0B9B57; --white:#FFFFFF; --muted:#ABA6BD;
+  --mono:'Rubik Mono One','Arial Black',Impact,sans-serif;
+  --body:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --hand:'Caveat','Bradley Hand','Comic Sans MS',cursive;
+  color-scheme:dark;
+}
+html{background:var(--ink)}
+body{background:var(--ink);color:var(--white);font-family:var(--body);margin:0}
+#track{position:relative;height:460vh}
+#sticky{position:sticky;top:0;height:100vh;height:100dvh;overflow:hidden;background:var(--ink)}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block}
+.wrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+/* nav */
+nav{position:absolute;top:0;left:0;right:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:calc(18px + env(safe-area-inset-top,0px)) 18px}
+.logo{display:flex;align-items:center;gap:12px;color:var(--white);text-decoration:none}
+.logo .bb{width:44px;height:44px;border-radius:12px;background:var(--yellow);color:var(--ink);display:grid;place-items:center;font:20px/1 var(--mono)}
+.logo .nm{font-weight:900;font-size:15px;letter-spacing:.08em;line-height:1.1}
+.logo .nm small{display:block;font-weight:500;letter-spacing:0;font-size:12px;color:var(--muted)}
+.links{display:flex;gap:32px;font-weight:600;font-size:15px}
+.links a{color:var(--white);text-decoration:none;opacity:.8}
+.links a:hover{opacity:1;color:var(--yellow)}
+.btn{display:inline-flex;align-items:center;gap:10px;border-radius:999px;font:800 15px/1 var(--body);text-decoration:none;cursor:pointer;border:0;transition:transform .2s,background .2s,color .2s}
+.btn:focus-visible{outline:3px solid var(--white);outline-offset:4px}
+.btn.y{background:var(--yellow);color:var(--ink);padding:16px 22px}
+.btn.y:hover{transform:translateY(-2px) rotate(-1deg)}
+.btn.g{color:var(--white);padding:15px 20px;box-shadow:inset 0 0 0 2px #ffffff40;background:transparent}
+.btn.g:hover{box-shadow:inset 0 0 0 2px var(--white)}
+.btn .ar{width:22px;height:22px;border-radius:50%;background:var(--ink);color:var(--yellow);display:grid;place-items:center;font-size:13px}
+/* copy */
+#copy{position:absolute;left:0;top:0;bottom:0;z-index:4;display:flex;flex-direction:column;justify-content:center;width:min(50%,760px);padding-block:110px 90px;pointer-events:none}
+#copy>*{pointer-events:auto}
+.eyebrow{font:700 clamp(24px,2.2vw,34px)/1 var(--hand);color:var(--yellow);transform:rotate(-3deg);transform-origin:left;margin:0 0 14px}
+h1{font:clamp(34px,5.2vw,92px)/.98 var(--mono);margin:0;letter-spacing:-.02em;word-spacing:-.38em;text-wrap:balance}
+h1 .hl{color:var(--ink);background:var(--yellow);padding:0 .12em;box-decoration-break:clone;-webkit-box-decoration-break:clone;display:inline}
+h1 .w{display:inline-block}
+.lede{font-size:clamp(16px,1.25vw,19px);line-height:1.55;color:#E4E1EE;max-width:30em;margin:26px 0 30px}
+.lede b{color:var(--yellow)}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.proof{display:flex;gap:22px;margin-top:34px;font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--muted);flex-wrap:wrap}
+.proof span::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#3BE37A;margin-right:8px;vertical-align:1px}
+/* overlays */
+#counter{position:absolute;left:50%;bottom:calc(28px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:6;text-align:center;opacity:0;pointer-events:none;background:#15131Fd9;padding:14px 26px 16px;border-radius:20px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);white-space:nowrap}
+#counter small{display:block;font-weight:800;letter-spacing:.3em;font-size:12px;color:var(--muted);margin-bottom:6px}
+#counter b{font:clamp(30px,4.6vw,64px)/1 var(--mono);color:var(--yellow);font-variant-numeric:tabular-nums;font-weight:400}
+#cue{position:absolute;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:4;display:flex;flex-direction:column;align-items:center;gap:8px;font:700 22px/1 var(--hand);color:var(--muted)}
+#cue i{width:22px;height:34px;border-radius:12px;box-shadow:inset 0 0 0 2px #ffffff55;position:relative}
+#cue i::after{content:"";position:absolute;left:50%;top:7px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--yellow);animation:wheel 1.6s ease-in-out infinite}
+@keyframes wheel{50%{transform:translateY(9px);opacity:.3}}
+#wash{position:absolute;inset:0;background:var(--yellow);opacity:0;z-index:7;pointer-events:none}
+/* landing section after the dive */
+#land{background:var(--yellow);color:var(--ink);padding-block:clamp(70px,10vw,140px)}
+#land .in{max-width:1180px;margin:0 auto}
+#land h2{font:clamp(30px,5.4vw,84px)/1 var(--mono);margin:0 0 18px;letter-spacing:-.02em;text-wrap:balance}
+#land .sub{font:700 clamp(22px,2.4vw,34px)/1.2 var(--hand);margin:0 0 48px}
+.prices{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:48px}
+.price{background:var(--ink);color:var(--white);border-radius:22px;padding:26px 24px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.price .k{font-size:12px;font-weight:800;letter-spacing:.16em;color:var(--muted)}
+.price .v{font:36px/1 var(--mono);color:var(--yellow)}
+.price .v small{font:700 15px var(--body);color:var(--muted)}
+.price p{margin:0;font-size:15px;line-height:1.5;color:#DAD6E6}
+.price.hot{background:var(--white);color:var(--ink)}
+.price.hot .v{color:var(--green)}.price.hot p{color:#3a3647}.price.hot .k{color:#6b6680}
+.mail{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.mail code{font:700 clamp(18px,2vw,26px)/1 var(--body);background:var(--white);color:var(--ink);padding:16px 20px;border-radius:14px;user-select:all;min-width:0;overflow-wrap:anywhere}
+.btn.k{background:var(--ink);color:var(--yellow);padding:18px 22px}
+.btn.k .ar{background:var(--yellow);color:var(--ink)}
+.btn.big{padding:22px 28px;font-size:18px}
+.reqcta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;margin:0 0 28px;font:700 clamp(20px,2.2vw,28px)/1.1 var(--hand)}
+.legal{margin-top:28px;font-size:14px}.legal a{color:var(--ink)}
+.btn.k:hover{transform:translateY(-2px)}
+#copied{font-weight:700;font-size:14px}
+.note{margin-top:56px;font-size:13px;font-weight:600;color:#5b5418}
+#fallback{display:none}
+@media (max-width:820px),(max-aspect-ratio:4/5){
+  .links{display:none}
+  #copy{width:auto;right:0;justify-content:flex-start;padding-block:calc(96px + env(safe-area-inset-top,0px)) 0}
+  .lede{margin:16px 0 20px;font-size:15px}
+  .proof{display:none}
+  h1{font-size:clamp(28px,8.4vw,46px)}
+  nav .btn.y{display:none}
+  .ctas{flex-wrap:nowrap;gap:8px}.ctas .btn{font-size:14px}.ctas .btn.y{padding:14px 16px}.ctas .btn.g{padding:13px 16px}
+  #cue{display:none}
+}
+@media (max-height:640px) and (max-aspect-ratio:4/5){.lede{display:none}}
+@media (prefers-reduced-motion:reduce){#cue i::after{animation:none}}
+</style>
+</head>
+<body>
+
+<div id="track">
+ <div id="sticky">
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <nav class="wrap">
+   <a class="logo" href="#top" aria-label="BB Viral Marketing home"><span class="bb">BB</span><span class="nm">VIRAL MARKETING<small>by Brayden Blohm</small></span></a>
+   <div class="links"><a href="#land">Ads</a><a href="#land">Reels</a><a href="#land">Websites</a><a href="#land">Prices</a></div>
+   <a class="btn y" href="request.html">Get started <span class="ar">→</span></a>
+  </nav>
+  <div id="copy" class="wrap">
+   <p class="eyebrow">ads, reels &amp; websites for small businesses</p>
+   <h1 id="h1"><span class="w">MAKE</span> <span class="w">THEM</span> <span class="w hl">STOP</span> <span class="w">SCROLLING.</span></h1>
+   <p class="lede">Ads built around <b>your</b> products and prices, made to stop thumbs mid-scroll. Ads start at just $40.</p>
+   <div class="ctas"><a class="btn y" href="request.html">Get your ad <span class="ar">→</span></a><a class="btn g" href="#land">See prices</a></div>
+   <div class="proof"><span>ADS FROM $40</span><span>REELS FROM $60</span><span>WEBSITES FROM $250</span></div>
+  </div>
+  <div id="counter"><small>VIEWS</small><b id="views">0</b></div>
+  <div id="cue">scroll to go viral<i></i></div>
+  <div id="wash"></div>
+ </div>
+</div>
+
+<section id="land" class="wrap">
+ <div class="in">
+  <h2>THAT'S WHAT GOING VIRAL FEELS LIKE.</h2>
+  <p class="sub">Your business, in front of everyone scrolling.</p>
+  <div class="prices">
+   <div class="price"><span class="k">ONE AD</span><span class="v">$40</span><p>One scroll-stopping ad, ready to post.</p></div>
+   <div class="price hot"><span class="k">THREE ADS</span><span class="v">$100</span><p>Three ads to rotate through the week.</p></div>
+   <div class="price"><span class="k">MONTHLY PLAN</span><span class="v">$250<small> /mo</small></span><p>Up to 8 ads a month, every month. Each reel counts as 2.</p></div>
+   <div class="price"><span class="k">ONE REEL</span><span class="v">$60</span><p>A 1–15 second video ad you design with us.</p></div>
+   <div class="price"><span class="k">THREE REELS</span><span class="v">$150</span><p>Three reels, each with its own look.</p></div>
+   <div class="price"><span class="k">WEBSITES</span><span class="v">$250<small> / $450</small></span><p>Refresh your old site, or get a brand-new one.</p></div>
+  </div>
+  <p class="reqcta"><a class="btn k big" href="request.html">Request your ad now <span class="ar">→</span></a><span>Ready in about 30–60 minutes</span></p>
+  <div class="mail"><code id="email">bbviralmarketing@gmail.com</code><button class="btn k" id="copy-btn" type="button">Copy email</button><span id="copied" aria-live="polite"></span></div>
+  <p class="legal"><a href="request.html">Request an ad</a> · <a href="refunds.html">Refund policy</a></p>
+ </div>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+const cl=x=>Math.max(0,Math.min(1,x)), seg=(t,a,b)=>cl((t-a)/(b-a)), lerp=(a,b,k)=>a+(b-a)*k;
+const eo=x=>1-Math.pow(1-cl(x),3), eio=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=id=>document.getElementById(id);
+
+// copy email
+$('copy-btn').addEventListener('click',()=>{
+  const done=m=>{$('copied').textContent=m};
+  try{navigator.clipboard.writeText('bbviralmarketing@gmail.com').then(()=>done('Copied'),()=>{selectEmail();done('Press Ctrl/Cmd+C to copy')})}catch(e){selectEmail();done('Press Ctrl/Cmd+C to copy')}
+});
+function selectEmail(){const r=document.createRange();r.selectNodeContents($('email'));const s=getSelection();s.removeAllRanges();s.addRange(r)}
+
+if(!window.THREE){return}
+const Y='#FFD02F',INK='#15131F',CORAL='#FF4B2B',W='#FFFFFF';
+const sticky=$('sticky'), canvas=$('gl');
+let renderer;
+try{renderer=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'})}catch(e){return}
+const mobile=()=>sticky.clientWidth/sticky.clientHeight<0.8||sticky.clientWidth<820;
+renderer.setPixelRatio(Math.min(devicePixelRatio,mobile()?1.75:2));
+renderer.outputEncoding=THREE.sRGBEncoding;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
+renderer.setClearColor(INK);
+const scene=new THREE.Scene();
+scene.fog=new THREE.Fog(INK,9,26);
+const camera=new THREE.PerspectiveCamera(35,1,0.03,80);
+
+// ---------- canvas art ----------
+function rrect(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+function heart(c,x,y,s,fill){c.save();c.translate(x,y);c.scale(s,s);c.beginPath();c.moveTo(0,6);c.bezierCurveTo(-14,-4,-8,-16,0,-8);c.bezierCurveTo(8,-16,14,-4,0,6);c.fillStyle=fill;c.fill();c.restore()}
+const POSTS=[
+ {bg:Y,fg:INK,ac:CORAL,lines:['GRAND','OPENING'],sub:'this saturday · 10am',tag:'FREE COFFEE'},
+ {bg:INK,fg:W,ac:Y,lines:['BOGO','FRIDAY'],sub:'every pizza, all day',tag:'TODAY ONLY'},
+ {bg:CORAL,fg:W,ac:INK,lines:['NEW','MENU','DROP'],sub:'six new plates. come hungry.',tag:'NOW SERVING'},
+ {bg:W,fg:INK,ac:Y,lines:['BOOK','NOW'],sub:'spring spots filling fast',tag:'3 LEFT'},
+ {bg:INK,fg:Y,ac:CORAL,lines:['50%','OFF'],sub:'everything in store this weekend',tag:'SAT + SUN'},
+ {bg:Y,fg:INK,ac:INK,lines:["WE'RE",'HIRING'],sub:'part-time, flexible hours',tag:'APPLY IN STORE'},
+ {bg:INK,fg:W,ac:CORAL,lines:['LAST','CALL'],sub:'holiday orders close friday',tag:'ORDER NOW'},
+ {bg:W,fg:INK,ac:CORAL,lines:['SHOP','SMALL'],sub:'local makers, local prices',tag:'SAT 9–5'},
+];
+const handles=['corner.bakery','slice.house','the.local.table','glow.studio','main.st.goods','fresh.cuts','sweet.spot','north.end.co'];
+function drawPost(c,w,h,i,likes){
+  const p=POSTS[i%POSTS.length], s=w/540;
+  c.save();c.scale(s,s);const H=h/s;
+  rrect(c,0,0,540,H,34);c.fillStyle=p.bg;c.fill();c.clip();
+  // header
+  c.fillStyle=p.fg;c.globalAlpha=.12;c.fillRect(0,0,540,84);c.globalAlpha=1;
+  c.beginPath();c.arc(48,42,22,0,7);c.fillStyle=p.ac;c.fill();
+  c.fillStyle=p.fg;c.font='700 24px Inter';c.textBaseline='middle';c.fillText(handles[i%handles.length],84,34);
+  c.globalAlpha=.6;c.font='500 18px Inter';c.fillText('Sponsored',84,58);c.globalAlpha=1;
+  c.font='800 26px Inter';c.fillText('···',476,42);
+  // headline, sized to fit
+  const n=p.lines.length;let fs=n>2?92:118;c.font=fs+'px "Rubik Mono One"';
+  const wmax=Math.max(...p.lines.map(l=>c.measureText(l).width));if(wmax>460){fs*=460/wmax;c.font=fs+'px "Rubik Mono One"'}
+  const lh=fs*1.02, top=H/2-30-(n*lh)/2+lh/2;
+  c.textBaseline='middle';c.fillStyle=p.fg;p.lines.forEach((l,k)=>c.fillText(l,40,top+k*lh));
+  c.font='600 26px Inter';c.globalAlpha=.85;c.fillText(p.sub,40,top+n*lh+8);c.globalAlpha=1;
+  // tag
+  c.font='800 20px Inter';const tw=c.measureText(p.tag).width+36;rrect(c,40,top+n*lh+48,tw,44,22);c.fillStyle=p.ac;c.fill();
+  c.fillStyle=p.ac===INK?Y:(p.ac===Y?INK:W);c.fillText(p.tag,58,top+n*lh+71);
+  // footer
+  const fy=H-62;c.fillStyle=p.fg;c.globalAlpha=.12;c.fillRect(0,H-108,540,108);c.globalAlpha=1;
+  heart(c,52,fy+2,1.7,CORAL);
+  c.strokeStyle=p.fg;c.lineWidth=3.5;c.beginPath();c.arc(112,fy,15,0.3,5.9);c.lineTo(124,fy+14);c.stroke();
+  c.beginPath();c.moveTo(152,fy-14);c.lineTo(182,fy);c.lineTo(152,fy+14);c.lineTo(158,fy);c.closePath();c.stroke();
+  c.fillStyle=p.fg;c.font='800 24px Inter';c.textBaseline='middle';c.fillText(likes+' likes',214,fy+1);
+  c.restore();
+}
+// pre-rendered post textures for the tunnel
+const postTex=POSTS.map((_,i)=>{const cv=document.createElement('canvas');cv.width=540;cv.height=720;const c=cv.getContext('2d');
+  return {cv,c,i,draw(){c.clearRect(0,0,540,720);drawPost(c,540,720,i,(3+i*2.7).toFixed(1)+'K')}}});
+
+// phone screen (live feed)
+const SW=600,SH=1284, scv=document.createElement('canvas');scv.width=SW;scv.height=SH;const sc=scv.getContext('2d');
+const screenTex=new THREE.CanvasTexture(scv);screenTex.encoding=THREE.sRGBEncoding;screenTex.anisotropy=8;
+const STRIDE=812, PH=760;
+function drawScreen(t){
+  sc.fillStyle='#0B0A10';sc.fillRect(0,0,SW,SH);
+  const cyc=2.6, k=Math.floor(t/cyc), f=(t%cyc)/cyc, swipe=eio(seg(f,0.62,0.95));
+  const off=(k+swipe)*STRIDE, y0=150;
+  for(let j=-1;j<3;j++){const idx=k+j, y=y0+idx*STRIDE-off; if(y>SH||y+PH<0)continue;
+    sc.save();sc.translate(20,y);drawPost(sc,560,PH,((idx%8)+8)%8,(4.1+((idx*7)%30)/3+(j===0?f*1.4:0)).toFixed(1)+'K');sc.restore();}
+  // double-tap heart on the settled post
+  const hk=seg(f,0.15,0.5);if(hk>0&&hk<1){const s=4+eo(hk)*5*(1-hk*.3);sc.globalAlpha=1-seg(hk,.6,1);
+    heart(sc,SW/2,y0+PH/2,s,W);sc.globalAlpha=1}
+  // status bar + header
+  const g=sc.createLinearGradient(0,0,0,150);g.addColorStop(0,'#0B0A10');g.addColorStop(1,'#0B0A1000');sc.fillStyle=g;sc.fillRect(0,0,SW,150);
+  sc.fillStyle=W;sc.font='700 26px Inter';sc.textBaseline='middle';sc.fillText('9:41',48,44);
+  rrect(sc,SW-92,32,46,24,7);sc.fillStyle=W;sc.fill();sc.fillRect(SW-44,40,4,8);
+  sc.font='800 30px Inter';sc.textAlign='center';sc.fillText('For You',SW/2,104);sc.globalAlpha=.5;sc.font='600 26px Inter';sc.fillText('Following',SW/2-150,104);sc.globalAlpha=1;
+  sc.fillStyle=Y;rrect(sc,SW/2-26,124,52,5,3);sc.fill();sc.textAlign='left';
+  screenTex.needsUpdate=true;
+}
+
+// ---------- 3D objects ----------
+function rrShape(w,h,r){const s=new THREE.Shape(),x=-w/2,y=-h/2;s.moveTo(x+r,y);s.lineTo(x+w-r,y);s.quadraticCurveTo(x+w,y,x+w,y+r);s.lineTo(x+w,y+h-r);s.quadraticCurveTo(x+w,y+h,x+w-r,y+h);s.lineTo(x+r,y+h);s.quadraticCurveTo(x,y+h,x,y+h-r);s.lineTo(x,y+r);s.quadraticCurveTo(x,y,x+r,y);return s}
+function shapeUV(geo){geo.computeBoundingBox();const b=geo.boundingBox,p=geo.attributes.position,uv=geo.attributes.uv;
+  for(let i=0;i<p.count;i++)uv.setXY(i,(p.getX(i)-b.min.x)/(b.max.x-b.min.x),(p.getY(i)-b.min.y)/(b.max.y-b.min.y));uv.needsUpdate=true;return geo}
+
+const phone=new THREE.Group();scene.add(phone);
+const bodyGeo=new THREE.ExtrudeGeometry(rrShape(1.0,2.06,0.17),{depth:0.08,bevelEnabled:true,bevelThickness:0.035,bevelSize:0.03,bevelSegments:8,curveSegments:32});bodyGeo.center();
+const bodyMat=new THREE.MeshStandardMaterial({color:0x17151e,metalness:0.75,roughness:0.28,fog:false});
+phone.add(new THREE.Mesh(bodyGeo,bodyMat));
+const screenMat=new THREE.MeshBasicMaterial({map:screenTex,toneMapped:false,transparent:true,fog:false});
+const screen=new THREE.Mesh(shapeUV(new THREE.ShapeGeometry(rrShape(0.935,1.995,0.135),32)),screenMat);screen.position.z=0.0762;phone.add(screen);
+const island=new THREE.Mesh(new THREE.ShapeGeometry(rrShape(0.25,0.068,0.034),16),new THREE.MeshBasicMaterial({color:0x000000,fog:false,transparent:true}));island.position.set(0,0.9,0.0766);phone.add(island);
+// glass sheen
+const sheenCv=document.createElement('canvas');sheenCv.width=64;sheenCv.height=256;{const c=sheenCv.getContext('2d'),g=c.createLinearGradient(0,0,64,256);g.addColorStop(0,'rgba(255,255,255,0)');g.addColorStop(.45,'rgba(255,255,255,.09)');g.addColorStop(.5,'rgba(255,255,255,0)');c.fillStyle=g;c.fillRect(0,0,64,256)}
+const sheen=new THREE.Mesh(shapeUV(new THREE.ShapeGeometry(rrShape(0.935,1.995,0.135),32)),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(sheenCv),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,fog:false}));sheen.position.z=0.077;phone.add(sheen);
+
+// lights
+scene.add(new THREE.AmbientLight(0xffffff,0.25));
+const key=new THREE.DirectionalLight(0xffffff,1.1);key.position.set(-3,4,5);scene.add(key);
+const rimY=new THREE.PointLight(0xFFD02F,6,8,2);rimY.position.set(1.6,1.2,-1.2);scene.add(rimY);
+const rimC=new THREE.PointLight(0xFF4B2B,4,8,2);rimC.position.set(-1.8,-1.4,-0.8);scene.add(rimC);
+
+// glow behind phone
+function glowTex(col){const cv=document.createElement('canvas');cv.width=cv.height=256;const c=cv.getContext('2d'),g=c.createRadialGradient(128,128,0,128,128,128);
+  g.addColorStop(0,col+'cc');g.addColorStop(.35,col+'44');g.addColorStop(1,col+'00');c.fillStyle=g;c.fillRect(0,0,256,256);const t=new THREE.CanvasTexture(cv);t.encoding=THREE.sRGBEncoding;return t}
+const glow=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex('#FFD02F'),blending:THREE.AdditiveBlending,depthWrite:false,transparent:true,opacity:.55,fog:false}));glow.scale.set(5.2,5.2,1);glow.position.z=-0.9;phone.add(glow);
+const glow2=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex('#FF4B2B'),blending:THREE.AdditiveBlending,depthWrite:false,transparent:true,opacity:.28,fog:false}));glow2.scale.set(3.4,3.4,1);glow2.position.set(-0.9,-0.9,-1.2);phone.add(glow2);
+
+// particles
+const NP=mobile()?700:1800, pg=new THREE.BufferGeometry(), pp=new Float32Array(NP*3), pspd=new Float32Array(NP);
+for(let i=0;i<NP;i++){pp[i*3]=(Math.random()-.5)*14;pp[i*3+1]=(Math.random()-.5)*9;pp[i*3+2]=4-Math.random()*44;pspd[i]=.05+Math.random()*.2}
+pg.setAttribute('position',new THREE.BufferAttribute(pp,3));
+const dotCv=document.createElement('canvas');dotCv.width=dotCv.height=64;{const c=dotCv.getContext('2d'),g=c.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'#fff');g.addColorStop(.3,'#FFD02F');g.addColorStop(1,'#FFD02F00');c.fillStyle=g;c.fillRect(0,0,64,64)}
+const pts=new THREE.Points(pg,new THREE.PointsMaterial({size:.06,map:new THREE.CanvasTexture(dotCv),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:.85}));scene.add(pts);
+
+// notification chips
+const CHIPS=[['♥','+2,481 likes',CORAL],['+','48 new followers',Y],['↗','Shared 312 times',Y],['▶','+12.9K views',CORAL],['★','Saved 1.1K times',Y]];
+const chipBase=[[-0.95,0.72,0.35],[0.98,0.42,0.25],[-1.05,-0.32,0.45],[0.92,-0.78,0.3],[0.05,1.32,0.2]];
+const chips=CHIPS.map(([ic,tx,col],i)=>{const cv=document.createElement('canvas');cv.width=560;cv.height=128;const c=cv.getContext('2d');
+  const t=new THREE.CanvasTexture(cv);t.encoding=THREE.sRGBEncoding;t.anisotropy=8;
+  const draw=()=>{c.clearRect(0,0,560,128);rrect(c,4,4,552,120,60);c.fillStyle='#FFFFFF';c.fill();c.beginPath();c.arc(64,64,40,0,7);c.fillStyle=col;c.fill();
+    c.fillStyle=col===Y?INK:W;c.font='800 40px Inter, system-ui, sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText(ic,64,66);
+    c.textAlign='left';c.fillStyle=INK;c.fillText(tx,124,66);t.needsUpdate=true};
+  const m=new THREE.Mesh(new THREE.PlaneGeometry(0.98,0.224),new THREE.MeshBasicMaterial({map:t,transparent:true,toneMapped:false,fog:false,depthTest:false,depthWrite:false}));m.renderOrder=10;
+  m.userData={base:chipBase[i],ph:i*1.3,draw};scene.add(m);return m});
+
+// tunnel of ads
+const tunnel=new THREE.Group();scene.add(tunnel);const tiles=[];
+const tileMats=postTex.map(p=>{const t=new THREE.CanvasTexture(p.cv);t.encoding=THREE.sRGBEncoding;t.anisotropy=8;p.tex=t;return t});
+const tileGeo=new THREE.PlaneGeometry(1.08,1.44);
+for(let i=0;i<44;i++){const a=i*2.399,r=1.55+((i*37)%10)/10*1.1;
+  const m=new THREE.Mesh(tileGeo,new THREE.MeshBasicMaterial({map:tileMats[i%8],transparent:true,opacity:0,toneMapped:false,side:THREE.DoubleSide}));
+  m.position.set(Math.cos(a)*r,Math.sin(a)*r*0.8,-2.2-i*0.82);m.rotation.set((Math.random()-.5)*.5,(Math.random()-.5)*.7-Math.cos(a)*.35,(Math.random()-.5)*.4);
+  m.userData={rz:m.rotation.z,spin:(Math.random()-.5)*.4};tunnel.add(m);tiles.push(m)}
+
+// ---------- layout + scroll ----------
+let L={};
+function layout(){
+  const w=sticky.clientWidth,h=sticky.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();
+  const m=mobile();
+  L=m?{z0:8.4,x:0,y:-1.45,s:0.86,chipS:.78,cx:.6}:{z0:6.2,x:1.25+(camera.aspect-1.6)*0.5,y:-0.05,s:1,chipS:1,cx:1};
+}
+addEventListener('resize',layout);layout();
+
+let mx=0,my=0,tmx=0,tmy=0;
+addEventListener('pointermove',e=>{tmx=e.clientX/innerWidth*2-1;tmy=e.clientY/innerHeight*2-1});
+let sp=0;const track=$('track');
+function progress(){const r=track.getBoundingClientRect(),max=track.offsetHeight-sticky.clientHeight;return max>0?cl(-r.top/max):0}
+
+// fonts first, then draw art and start
+const fontsReady=Promise.race([Promise.all(['80px "Rubik Mono One"','800 40px Inter','700 24px Inter','500 18px Inter'].map(f=>document.fonts.load(f))),new Promise(r=>setTimeout(r,2500))]);
+const views=$('views'),copy=$('copy'),cue=$('cue'),counter=$('counter'),wash=$('wash');
+const words=[...document.querySelectorAll('#h1 .w')], links=document.querySelector('nav .links');
+const clock=new THREE.Clock();let lastScreen=-1,lastT=0;
+fontsReady.then(()=>{postTex.forEach(p=>{p.draw();p.tex.needsUpdate=true});chips.forEach(m=>m.userData.draw());drawScreen(0);requestAnimationFrame(tick)});
+
+function tick(){
+  const t=clock.getElapsedTime(), dt=Math.min(t-lastT,.05);lastT=t;
+  const target=progress();sp+=reduce?(target-sp):(target-sp)*.085;if(Math.abs(target-sp)<1e-4)sp=target;const p=sp;
+  mx+=(tmx-mx)*.06;my+=(tmy-my)*.06;
+  const a=eio(seg(p,0,0.42)), idle=reduce?0:1;
+  // phone
+  phone.position.set(lerp(L.x,0,a),lerp(L.y,0,a)+Math.sin(t*1.1)*.05*(1-a)*idle,0);
+  phone.rotation.set(lerp(0.14,0,a)+my*0.18*(1-a),lerp(-0.46,0,a)+mx*0.32*(1-a)+Math.sin(t*.6)*.05*(1-a)*idle,lerp(0.07,0,a));
+  const ps=lerp(L.s,1,a);phone.scale.setScalar(ps);
+  screenMat.opacity=1-seg(p,0.47,0.55);island.material.opacity=screenMat.opacity;bodyMat.opacity=1;
+  glow.material.opacity=.55+Math.sin(t*2)*.06;
+  // camera: push to the screen, then through it and down the tunnel
+  const cz=p<0.5?lerp(L.z0,0.95,eio(seg(p,0.04,0.5))):lerp(0.95,-36,eio(seg(p,0.5,0.98)));
+  camera.position.set(mx*0.12*(1-a),-my*0.08*(1-a),cz);
+  camera.rotation.z=Math.sin(seg(p,0.5,1)*Math.PI*2)*0.08;
+  // chips orbit the phone, then blow outward
+  const blow=eo(seg(p,0.08,0.4));
+  chips.forEach((m,i)=>{const[bx,by,bz]=m.userData.base, ph=m.userData.ph;
+    m.position.set(phone.position.x+bx*ps*(1+blow*2.4)*L.cx,phone.position.y+by*ps*(1+blow*1.6)+Math.sin(t*1.3+ph)*.05*idle,bz+blow*1.8);
+    m.rotation.set(-my*.1,mx*.15+(bx>0?-.2:.2)*(1-a),Math.sin(t+ph)*.03);
+    m.scale.setScalar(ps*L.chipS*(1-blow*.2));m.material.opacity=1-seg(p,0.22,0.42)});
+  // tunnel
+  const tv=seg(p,0.44,0.56);
+  tiles.forEach((m,i)=>{m.material.opacity=tv;m.rotation.z=m.userData.rz+t*m.userData.spin*.3*idle});
+  tunnel.rotation.z=p*1.2;
+  // particles drift up
+  const pa=pg.attributes.position;for(let i=0;i<NP;i++){let y=pa.array[i*3+1]+pspd[i]*dt*idle;if(y>4.5)y=-4.5;pa.array[i*3+1]=y}pa.needsUpdate=true;
+  pts.material.size=.06+seg(p,0.5,1)*.05;
+  // live screen at ~30fps
+  if(t-lastScreen>1/30&&screenMat.opacity>0){drawScreen(reduce?0:t);lastScreen=t}
+  // DOM
+  const co=1-seg(p,0.03,0.2);copy.style.opacity=co;copy.style.visibility=co<.01?'hidden':'visible';
+  words.forEach((w,i)=>{w.style.transform=`translateY(${-seg(p,0.02,0.2)*(60+i*30)}px)`});
+  cue.style.opacity=1-seg(p,0.01,0.06);
+  const lo=1-seg(p,0.06,0.18);links.style.opacity=lo;links.style.visibility=lo<.01?'hidden':'visible';
+  const cv=seg(p,0.5,0.56)*(1-seg(p,0.93,0.98));counter.style.opacity=cv;
+  views.textContent=Math.floor(Math.pow(seg(p,0.5,0.97),1.6)*1284903).toLocaleString('en-US');
+  wash.style.opacity=seg(p,0.9,0.995);
+  renderer.render(scene,camera);
+  requestAnimationFrame(tick);
+}
+})();
+</script>
+</body>
+</html>
