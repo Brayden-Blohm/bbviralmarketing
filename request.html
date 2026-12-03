@@ -28,12 +28,8 @@
   <p id="promise"><b>Our team is online 8am–10pm ET.</b> Most ads are ready in about <b>30–60 minutes</b>. Requests after 10pm are ready the next morning.</p>
  </div>
 
- <!-- Requests are emailed to bbviralmarketing@gmail.com through FormSubmit; the order agent builds each one after its payment arrives. -->
- <form id="req" action="https://formsubmit.co/bbviralmarketing@gmail.com" method="POST" enctype="multipart/form-data" novalidate>
-  <input type="hidden" name="_subject" id="f-subject" value="BB Viral request">
-  <input type="hidden" name="_template" value="table">
-  <input type="hidden" name="_next" id="f-next" value="">
-  <input type="hidden" name="_autoresponse" value="Thanks for your request! We got it. If you haven't paid yet, finish payment on the next page and we'll start building your ad. Most ads are ready in about 30-60 minutes (8am-10pm ET). Questions? Just reply to this email. - BB Viral Marketing">
+ <!-- Requests go to the BB Viral Orders Google Apps Script (bbviralmarketing@gmail.com), which emails the order + a customer confirmation and saves photos to Drive. -->
+ <form id="req" action="#" method="POST" novalidate>
   <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
   <input type="hidden" name="Order ID" id="f-id" value="">
 
@@ -188,6 +184,7 @@
 
 <script>
 (function(){
+const ORDER_URL='https://script.google.com/macros/s/AKfycbxI2cl5lXKUSW11KP6_sB6zrambQXy_aGSwETPCO7OFsQxA3NBJ6mS6bkLT5zpgnxjn_A/exec';
 const $=id=>document.getElementById(id), form=$('req'), files=$('f-files'), thumbs=$('thumbs'), err=$('err');
 // order id the agent uses to match the request with its payment
 // prices by format; reels count as 2 of the 8 monthly spots
@@ -243,16 +240,23 @@ form.addEventListener('submit',e=>{
   if(fmt()==='site'&&!form.querySelector('input[name="Website look"]:checked')){e.preventDefault();err.textContent='Please pick a look for your website.';return}
   if(fmt()==='site')$('f-pages').value=[...document.querySelectorAll('#pages input:checked')].map(c=>c.value).join(', ')||'Not sure';
   if(!$('f-agree').checked){e.preventDefault();err.textContent='Please agree to the refund policy.';return}
+  e.preventDefault();
   const k=form.querySelector('input[name=Package]:checked').dataset.k;
   const pkg=fmt()==='site'?(k==='three'?'site_new':'site_refresh'):(fmt()==='reel'?'reel_':'')+k;
-  const biz=$('f-biz').value.trim();
-  $('f-subject').value='BB Viral request: '+biz+' ['+id+']';
   const next=new URL('thanks.html',location.href);
   next.search=new URLSearchParams({id,pkg}).toString();
   // email stays out of the URL; the thanks page reads it from this tab's storage to prefill checkout
   try{sessionStorage.setItem('bbv-email',$('f-email').value.trim())}catch(_){}
-  $('f-next').value=next.href;
-  $('go').disabled=true;$('go').firstChild.textContent='Sending… ';
+  const go=$('go');go.disabled=true;go.firstChild.textContent='Sending… ';
+  const fields={};
+  new FormData(form).forEach((v,key)=>{if(typeof v!=='string')return;fields[key]=fields[key]?fields[key]+', '+v:v});
+  const read=f=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res({name:f.name,type:f.type,data:String(r.result).split(',')[1]});r.onerror=rej;r.readAsDataURL(f)});
+  Promise.all([...files.files].slice(0,5).map(read))
+   .then(list=>fetch(ORDER_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fields,files:list})}))
+   .then(r=>r.json())
+   .then(j=>{if(!j||!j.ok)throw new Error(j&&j.error||'failed');location.href=next.href})
+   .catch(x=>{go.disabled=false;go.firstChild.textContent='Continue to payment ';
+     err.textContent=String(x&&x.message)==='too many requests'?'Too many requests from this email. Please try again in an hour, or email bbviralmarketing@gmail.com.':'Sorry, that didn\'t send. Please try again, or email us at bbviralmarketing@gmail.com.'});
 });
 })();
 </script>
