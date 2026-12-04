@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Request Your Ad · BB Viral Marketing</title>
-<meta name="description" content="Tell us what you want and get a scroll-stopping ad or reel for your business, usually in 30–60 minutes.">
+<meta name="description" content="Tell us what you want and get a scroll-stopping ad or reel for your business, usually the same day.">
 <meta property="og:title" content="Request your ad · BB Viral Marketing">
-<meta property="og:description" content="Describe your ad, upload your photos, and get it back in about 30–60 minutes.">
+<meta property="og:description" content="Describe your ad, upload your photos, and get it back the same day or next morning.">
 <meta name="theme-color" content="#15131F">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2716%27 fill=%27%23FFD02F%27/%3E%3Ctext x=%2732%27 y=%2742%27 font-family=%27Arial Black,Arial%27 font-weight=%27900%27 font-size=%2728%27 text-anchor=%27middle%27 fill=%27%2315131F%27%3EBB%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -25,7 +25,7 @@
  <p class="lede">Describe the ad or reel you want, add your photos, and pay. We build it around <b>your</b> products and prices and send it straight to your email.</p>
 
  <div class="promise"><span class="dot" aria-hidden="true"></span>
-  <p id="promise"><b>Our team is online 8am–10pm ET.</b> Most ads are ready in about <b>30–60 minutes</b>. Requests after 10pm are ready the next morning.</p>
+  <p id="promise">Most ads are ready <b>the same day</b>. Late orders are ready the next morning.</p>
  </div>
 
  <!-- Requests go to the BB Viral Orders Google Apps Script (bbviralmarketing@gmail.com), which emails the order + a customer confirmation and saves photos to Drive. -->
@@ -172,7 +172,7 @@
  </form>
 
  <h2>QUESTIONS</h2>
- <details><summary>How fast will I get my ad?</summary><p>Most ads are ready in about 30–60 minutes between 8am and 10pm ET. Requests after 10pm are ready the next morning. It's sent to the email you enter above.</p></details>
+ <details><summary>How fast will I get my ad?</summary><p>Most ads are ready the same day. Late orders are ready the next morning. It's sent to the email you enter above.</p></details>
  <details><summary>What size is it?</summary><p>Image ads come as a 1080×1350 feed post plus a 1080×1920 story version. Reels are 1080×1920 videos, 1–15 seconds, ready for Instagram, Facebook and TikTok. Add a trending song when you post for extra reach.</p></details>
  <details><summary>Do you build websites?</summary><p>Yes. Pick Website at the top of the form. $250 refreshes the site you already have, and $450 gets you a brand-new one. Describe what you want, pay, and your website's first look is usually in your inbox within 24 hours. You get one free round of changes, then we help you put it live.</p></details>
  <details><summary>Can I ask for changes?</summary><p>Yes. Just reply to the email with your ad and tell us what to change. Your first redo is free.</p></details>
@@ -205,7 +205,7 @@ function syncFormat(){const f=fmt(),P=PRICES[f];
   $('l4').textContent=site?'Describe your website':'Describe your ad';
   $('l4sub').textContent=site?'Describe the website you want. What does your business do, who are your customers, and what should people do on your site (call, order, book, visit)? The more detail, the better.':'What are you selling, what\'s the deal, and what should it say? The more detail, the better.';
   $('agreetxt').textContent=site?'refunds within 3 days of delivery if the site hasn\'t gone live, and I get one free round of changes first.':'refunds within 3 days of delivery if the ad hasn\'t been posted, and I get one free redo first.';
-  $('promise').innerHTML=site?'<b>Our team is online 8am–10pm ET.</b> Your website\'s first look is usually in your inbox <b>within 24 hours</b>.':'<b>Our team is online 8am–10pm ET.</b> Most ads are ready in about <b>30–60 minutes</b>. Requests after 10pm are ready the next morning.';
+  $('promise').innerHTML=site?'Your website\'s first look is usually in your inbox <b>within 24 hours</b>.':'Most ads are ready <b>the same day</b>. Late orders are ready the next morning.';
   if(site){$('f-prompt').placeholder='Example: We\'re a family bakery on Main St in Bay City. We want a clean, warm site with our menu, hours, and a button to order cakes ahead.';return}
   $('f-prompt').placeholder=on?'Example: Our cinnamon rolls, 2 for $8 this weekend. Show the frosting up close. Make it feel warm and cozy.':'Example: Weekend sale on our cinnamon rolls, 2 for $8 Saturday and Sunday only. Fun and bright, show the rolls up close, mention we\'re on Main St in Bay City.'}
 function syncFix(){const show=fmt()==='site'&&form.querySelector('input[name=Package]:checked').dataset.k==='one';$('fixbox').hidden=!show;$('f-fix').disabled=!show}
