@@ -48,16 +48,22 @@ const PAY={
   reel_three:  {name:'THREE REELS · $150',          url:''},
   reel_monthly:{name:'MONTHLY PLAN · $250/MO',      url:''},
   site_refresh:{name:'WEBSITE REFRESH · $250',     url:''},
-  site_new:    {name:'NEW WEBSITE · $450',          url:''}
+  site_new:    {name:'NEW WEBSITE · $450',          url:''},
+  walkthrough: {name:'HOUSE WALKTHROUGH · $299',    url:''}
 };
 const q=new URLSearchParams(location.search), id=(q.get('id')||'').replace(/[^A-Z0-9-]/gi,'').slice(0,20), p=PAY[q.get('pkg')]||PAY.one;
 document.getElementById('oid').textContent=id?'#'+id:'received';
 document.getElementById('pkgname').textContent=p.name;
-const pay=document.getElementById('pay'), site=/^site_/.test(q.get('pkg')||'');
+const pay=document.getElementById('pay'), site=/^site_/.test(q.get('pkg')||''), home=q.get('pkg')==='walkthrough';
 if(site){
   document.getElementById('last').textContent="Last step: pay below and we'll start building your website right away.";
   pay.firstChild.textContent='Pay & start my website ';
   document.getElementById('next').innerHTML="<b>What happens next:</b> once you've paid, the first look at your website is usually in your inbox <b>within 24 hours</b>. Check your spam folder just in case.";
+}
+if(home){
+  document.getElementById('last').textContent="Last step: pay below and we'll start your walkthrough video.";
+  pay.firstChild.textContent='Pay & start my walkthrough ';
+  document.getElementById('next').innerHTML="<b>What happens next:</b> once you've paid, your walkthrough video is usually in your inbox <b>within 48 hours</b>. Check your spam folder just in case.";
 }
 if(p.url){
   const u=new URL(p.url);
@@ -67,7 +73,7 @@ if(p.url){
   pay.href=u.href;
 }else{
   pay.hidden=true;document.getElementById('nopay').hidden=false;
-  document.getElementById('last').textContent="We just emailed you a confirmation (check spam if you don't see it). Next we'll email you a payment link, then start building your "+(site?'website.':'ad.');
+  document.getElementById('last').textContent="We just emailed you a confirmation (check spam if you don't see it). Next we'll email you a payment link, then start building your "+(site?'website.':home?'walkthrough video.':'ad.');
 }
 })();
 </script>

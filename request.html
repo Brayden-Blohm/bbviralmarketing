@@ -41,6 +41,7 @@
     <label class="card"><input type="radio" name="Format" value="Image ad" data-f="img" checked><span class="in"><span class="t">Image ad</span><span class="p">$40</span><span class="d">A designed post for your feed and stories.</span></span></label>
     <label class="card"><input type="radio" name="Format" value="Reel (video)" data-f="reel"><span class="in"><span class="t">Reel</span><span class="p">$60</span><span class="d">A 1–15 second video that moves.</span></span></label>
     <label class="card"><input type="radio" name="Format" value="Website" data-f="site"><span class="in"><span class="t">Website</span><span class="p">$250<small>+</small></span><span class="d">Refresh your site or get a brand-new one.</span></span></label>
+    <label class="card"><input type="radio" name="Format" value="House walkthrough" data-f="home"><span class="in"><span class="t">House walkthrough</span><span class="p">$299</span><span class="d">For agents: an AI 3D walkthrough video of your listing.</span></span></label>
    </div>
   </fieldset>
 
@@ -48,7 +49,7 @@
    <legend><span class="step">2</span>Pick a package</legend>
    <div class="cards">
     <label class="card"><input type="radio" name="Package" value="" data-k="one" checked><span class="in"><span class="t" data-t="one"></span><span class="p" data-p="one"></span><span class="d" data-d="one"></span></span></label>
-    <label class="card"><input type="radio" name="Package" value="" data-k="three"><span class="in"><span class="t" data-t="three"></span><span class="p" data-p="three"></span><span class="d" data-d="three"></span></span></label>
+    <label class="card" id="card-three"><input type="radio" name="Package" value="" data-k="three"><span class="in"><span class="t" data-t="three"></span><span class="p" data-p="three"></span><span class="d" data-d="three"></span></span></label>
     <label class="card" id="card-monthly"><input type="radio" name="Package" value="" data-k="monthly"><span class="in"><span class="t" data-t="monthly"></span><span class="p" data-p="monthly"></span><span class="d" data-d="monthly"></span></span></label>
    </div>
   </fieldset>
@@ -84,6 +85,17 @@
     <div><label class="l" for="f-vibe">Vibe</label>
      <select id="f-vibe" name="Reel vibe"><option>Hype and fast</option><option>Fun and bright</option><option>Clean and classy</option><option>Cozy and warm</option><option>Funny</option></select></div>
    </div>
+  </fieldset>
+  </div>
+
+  <div id="homebox" hidden>
+  <fieldset>
+   <legend><span class="step">H</span>About the house</legend>
+   <div class="two">
+    <div><label class="l" for="f-listing">Listing link</label><input id="f-listing" type="text" inputmode="url" name="Listing link" placeholder="Zillow, Redfin or MLS link"></div>
+    <div><label class="l" for="f-rooms">Rooms to show <small>optional</small></label><input id="f-rooms" type="text" name="Rooms to show" placeholder="Front, living room, kitchen, main bedroom"></div>
+   </div>
+   <p class="hint">We build the video from your listing photos, so it matches the real house. It's labeled as AI-made.</p>
   </fieldset>
   </div>
 
@@ -192,17 +204,27 @@ const $=id=>document.getElementById(id), form=$('req'), files=$('f-files'), thum
 // prices by format; reels count as 2 of the 8 monthly spots
 const PRICES={img:{one:['One ad','$40','One ad, ready to post.','One ad ($40)'],three:['Three ads','$100','Three ads to rotate through the week.','Three ads ($100)'],monthly:['Monthly plan','$250<small> /mo</small>','Up to 8 ads every month.','Monthly plan ($250/mo)']},
              site:{one:['Website refresh','$250','Give your current site a fresh, modern look.','Website refresh ($250)'],three:['New website','$450','A brand-new site built from scratch.','New website ($450)']},
+             home:{one:['House walkthrough','$299','An AI 3D walkthrough video made from your listing photos.','House walkthrough ($299)']},
              reel:{one:['One reel','$60','One reel, ready to post.','One reel ($60)'],three:['Three reels','$150','Three reels to rotate through the week.','Three reels ($150)'],monthly:['Monthly plan','$250<small> /mo</small>','Up to 8 ads a month. Each reel counts as 2.','Monthly plan ($250/mo), reels']}};
-const sitebox=$('sitebox'),reelbox=$('reelbox'),len=$('f-len'),lenout=$('lenout');
+const sitebox=$('sitebox'),homebox=$('homebox'),reelbox=$('reelbox'),len=$('f-len'),lenout=$('lenout');
 function fmt(){return form.querySelector('input[name=Format]:checked').dataset.f}
 function syncFormat(){const f=fmt(),P=PRICES[f];
   form.querySelectorAll('input[name=Package]').forEach(r=>{const k=r.dataset.k,v=P[k];if(!v)return;r.value=v[3];
     form.querySelector('[data-t='+k+']').textContent=v[0];form.querySelector('[data-p='+k+']').innerHTML=v[1];form.querySelector('[data-d='+k+']').textContent=v[2]});
   const on=f==='reel',site=f==='site';reelbox.hidden=!on;reelbox.querySelectorAll('input,select').forEach(el=>el.disabled=!on);
+  const home=f==='home',one=site||home;
   sitebox.hidden=!site;sitebox.querySelectorAll('input,select').forEach(el=>el.disabled=!site);
-  const mon=$('card-monthly');mon.hidden=site;mon.querySelector('input').disabled=site;
-  if(site&&mon.querySelector('input').checked)form.querySelector('input[data-k=one]').checked=true;
-  $('wherebox').hidden=site;$('f-where').disabled=site;$('stylebox').hidden=site;$('f-style').disabled=site;syncFix();
+  homebox.hidden=!home;homebox.querySelectorAll('input,select').forEach(el=>el.disabled=!home);
+  const mon=$('card-monthly');mon.hidden=one;mon.querySelector('input').disabled=one;
+  const thr=$('card-three');thr.hidden=home;thr.querySelector('input').disabled=home;
+  if((one&&mon.querySelector('input').checked)||(home&&thr.querySelector('input').checked))form.querySelector('input[data-k=one]').checked=true;
+  $('wherebox').hidden=one;$('f-where').disabled=one;$('stylebox').hidden=one;$('f-style').disabled=one;syncFix();
+  if(home){
+   $('emailhint').textContent='your video is sent here';$('l4').textContent='Describe your video';
+   $('l4sub').textContent='Anything we should know? The feel you want, which rooms matter most, and any text to show (price, address, open house date).';
+   $('agreetxt').textContent='refunds within 3 days of delivery if the video hasn\'t been posted, and I get one free round of changes first.';
+   $('promise').innerHTML='Your walkthrough video is usually in your inbox <b>within 48 hours</b>.';
+   $('f-prompt').placeholder='Example: Calm and bright. Start at the front door, then living room, kitchen and main bedroom. End with "$620,000 · Open house Sat 1–3".';return}
   $('emailhint').textContent=site?'your website is sent here':'your ad is sent here';
   $('l4').textContent=site?'Describe your website':'Describe your ad';
   $('l4sub').textContent=site?'Describe the website you want. What does your business do, who are your customers, and what should people do on your site (call, order, book, visit)? The more detail, the better.':'What are you selling, what\'s the deal, and what should it say? The more detail, the better.';
@@ -239,12 +261,13 @@ form.addEventListener('submit',e=>{
     if(!form.querySelector('input[name="Reel style"]:checked')){e.preventDefault();err.textContent='Please pick a reel style.';return}
     if(!$('f-s1').value.trim()){e.preventDefault();err.textContent='Please describe how your reel opens.';$('f-s1').focus();return}
   }
+  if(fmt()==='home'&&!$('f-listing').value.trim()){e.preventDefault();err.textContent='Please add the listing link.';$('f-listing').focus();return}
   if(fmt()==='site'&&!form.querySelector('input[name="Website look"]:checked')){e.preventDefault();err.textContent='Please pick a look for your website.';return}
   if(fmt()==='site')$('f-pages').value=[...document.querySelectorAll('#pages input:checked')].map(c=>c.value).join(', ')||'Not sure';
   if(!$('f-agree').checked){e.preventDefault();err.textContent='Please agree to the refund policy.';return}
   e.preventDefault();
   const k=form.querySelector('input[name=Package]:checked').dataset.k;
-  const pkg=fmt()==='site'?(k==='three'?'site_new':'site_refresh'):(fmt()==='reel'?'reel_':'')+k;
+  const pkg=fmt()==='home'?'walkthrough':fmt()==='site'?(k==='three'?'site_new':'site_refresh'):(fmt()==='reel'?'reel_':'')+k;
   const next=new URL('thanks.html',location.href);
   next.search=new URLSearchParams({id,pkg}).toString();
   // email stays out of the URL; the thanks page reads it from this tab's storage to prefill checkout
